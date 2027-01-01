@@ -1,40 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Text Summarizer</title>
-    <link rel="stylesheet" href="kush.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4fa">
+  <title>Knowtest — AI Text Studio</title>
+  <link rel="stylesheet" href="kush.css">
 </head>
-
 <body>
-
-    <div class="glass-bg">
-        <span class="shard"></span>
-        <span class="shard"></span>
-        <span class="shard"></span>
-        <span class="shard"></span>
-        <span class="shard"></span>
-        <span class="shard"></span>
-        <span class="shard"></span>
-        <span class="shard"></span>
-        <div class="crack-lines"></div>
-    </div>
-
-    <div class="container">
-        <h1>🤖 AI Text Summarizer</h1>
-        <p>Paste your text and let AI summarize it.</p>
-
-        <textarea id="textInput" placeholder="Paste your text here..."></textarea>
-
-        <button onclick="summarizeText()">Summarize with AI</button>
-
-        <div class="result">
-            <h2>AI Summary</h2>
-            <p id="summary">Your summary will appear here...</p>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Knowtest home"><span class="brand-mark">K</span> Knowtest</a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#studio">Studio</a>
+      <a href="#studyTools">Study tools</a>
+      <button class="theme-button" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <section class="panel dashboard-panel" id="dashboard" aria-labelledby="dashboardTitle">
+      <div class="panel-heading">
+        <div><span class="step">STUDENT DASHBOARD</span><h2 id="dashboardTitle">Your study overview</h2></div>
+        <a class="text-button" href="#studio">Open studio ↓</a>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><span>Summaries generated</span><strong id="generatedCount">0</strong></div>
+        <div class="stat"><span>Saved summaries</span><strong id="savedCount">0</strong></div>
+        <div class="stat"><span>Active days · last 30 days</span><strong id="activeDays">0</strong></div>
+      </div>
+      <h3>Recent activity</h3>
+      <p class="history-note" id="activityEmpty">Your study activity will appear here.</p>
+      <ul id="activityList" class="activity-list"></ul>
+      <p class="history-note">Studio counts and recent activity are stored in this browser. Quiz scores and library charts use the database.</p>
+      <h3>Quiz performance</h3>
+      <p class="history-note" id="scoreSummary">No quiz attempts yet.</p>
+      <div id="scoreChart" class="score-chart" aria-label="Recent quiz scores"></div>
+      <h3>Library activity · last 7 days</h3>
+      <div id="activityChart" class="week-chart"></div>
+    </section>
+    <section class="intro" id="studio">
+      <span class="eyebrow"><span class="spark">✦</span> AI TEXT STUDIO</span>
+      <h1>Make long text <span>easy to read.</span></h1>
+      <p>Turn articles, notes and documents into clear summaries in a few clicks.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="inputTitle">
+        <div class="panel-heading">
+          <div><span class="step">01 / INPUT</span><h2 id="inputTitle">Your text</h2></div>
+          <button id="sampleButton" class="text-button" type="button">Try sample</button>
         </div>
+        <label class="sr-only" for="textInput">Text to summarize</label>
+        <textarea id="textInput" placeholder="Paste your article, notes or text here…" maxlength="40000"></textarea>
+        <div class="input-meta"><span id="charCount">0 characters</span><button id="clearButton" class="text-button" type="button">Clear</button></div>
+        <label class="pdf-upload">Upload PDF <input id="pdfInput" type="file" accept="application/pdf,.pdf"></label>
+        <p id="pdfStatus" class="history-note" role="status"></p>
+        <div class="settings">
+          <label>Summary length
+            <select id="lengthSelect"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="detailed">Detailed</option></select>
+          </label>
+          <label>Format
+            <select id="formatSelect"><option value="paragraph">Paragraph</option><option value="bullets">Bullet points</option><option value="takeaways">Key takeaways</option></select>
+          </label>
+        </div>
+        <button class="primary" id="summarizeButton" type="button"><span>✦</span> Summarize text</button>
+        <p id="errorMessage" class="error" role="alert" hidden></p>
+      </section>
+      <section class="panel output-panel" aria-labelledby="outputTitle">
+        <div class="panel-heading"><div><span class="step">02 / OUTPUT</span><h2 id="outputTitle">Your summary</h2></div><span class="output-icon" aria-hidden="true">✦</span></div>
+        <div id="resultArea" class="result-area" aria-live="polite">
+          <div id="placeholder" class="placeholder"><span class="placeholder-icon" aria-hidden="true">≡</span><strong>Ready when you are</strong><p>Your summary will appear here after you submit your text.</p></div>
+          <div id="loading" class="placeholder" hidden><span class="spinner" aria-hidden="true"></span><strong>Generating summary…</strong><p>This may take a moment.</p></div>
+          <div id="summary" hidden></div>
+        </div>
+        <div class="output-actions">
+          <button id="copyButton" class="secondary" type="button" disabled>Copy</button>
+          <button id="downloadButton" class="secondary" type="button" disabled>Download .txt</button>
+          <button id="saveButton" class="secondary" type="button" disabled>Save locally</button>
+          <button id="saveDbButton" class="secondary" type="button" disabled>Save to library</button>
+        </div>
+        <p id="actionStatus" class="action-status" role="status"></p>
+      </section>
     </div>
-
-    <script src="kush.js"></script>
+    <section class="panel study-panel" id="studyTools" aria-labelledby="studyTitle">
+      <div class="panel-heading"><div><span class="step">STUDY TOOLS</span><h2 id="studyTitle">Practice your text</h2></div></div>
+      <p class="history-note">Use the text in the studio input above to generate a quiz or flashcards.</p>
+      <div class="output-actions">
+        <button id="quizButton" class="secondary" type="button">Generate quiz</button>
+        <button id="cardsButton" class="secondary" type="button">Generate flashcards</button>
+      </div>
+      <p id="studyStatus" class="history-note" role="status"></p>
+      <div id="studyResult"></div>
+    </section>
+    <section class="panel history-panel" aria-labelledby="libraryTitle">
+      <div class="panel-heading"><div><span class="step">DATABASE LIBRARY</span><h2 id="libraryTitle">Saved study material</h2></div>
+      <button id="reloadLibrary" class="text-button" type="button">Refresh</button></div>
+      <p class="history-note">This browser has its own workspace. Clearing browser data may lose access to it.</p>
+      <div id="dbLibrary"></div>
+    </section>
+    <section class="panel history-panel" aria-labelledby="historyTitle">
+      <div class="panel-heading">
+        <div><span class="step">YOUR LIBRARY</span><h2 id="historyTitle">Saved summaries</h2></div>
+        <button id="clearHistory" class="text-button" type="button" disabled>Clear history</button>
+      </div>
+      <p class="history-note">Saved only in this browser. Available on this device until you clear browser data.</p>
+      <p id="historyEmpty" class="history-note">No saved summaries yet.</p>
+      <div id="historyList"></div>
+    </section>
+    <footer>Knowtest · AI Text Studio</footer>
+  </main>
+  <script src="kush.js"></script>
+  <script src="study-ui.js"></script>
 </body>
 </html>
