@@ -158,6 +158,7 @@
         if (index < questions.length - 1) { index++; drawQuiz(); return; }
         const correct = questions.filter((item, i) => item.answer === answers[i]).length;
         stage.replaceChildren(make("h3", "Score " + correct + " / " + questions.length));
+        recordActivity("Quiz completed");
         try { await save("attempt", { correct, total: questions.length }); status("Quiz score saved."); }
         catch (e) { status("Score could not be saved: " + e.message); }
       });
@@ -175,6 +176,7 @@
     try {
       const data = await post("/api/study-generate", { text, type });
       showMaterial(type, data);
+      if (type === "flashcards") recordActivity("Flashcards generated");
       status("Ready to practise.");
     } catch (e) { status(e.message); }
     finally { el("quizButton").disabled = el("cardsButton").disabled = false; }

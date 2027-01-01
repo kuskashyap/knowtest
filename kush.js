@@ -208,6 +208,7 @@ function renderDashboard() {
   const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
   const days = new Set(studyActivity.events.filter(e => e.time >= cutoff).map(e => new Date(e.time).toDateString()));
   $("activeDays").textContent = days.size.toLocaleString();
+  renderGoal();
   const list = $("activityList");
   list.replaceChildren();
   $("activityEmpty").hidden = studyActivity.events.length > 0;
@@ -222,4 +223,16 @@ function renderDashboard() {
     list.append(row);
   });
 }
+function renderGoal() {
+  const today = new Date().toDateString();
+  const goalTypes = ["Summary generated", "Quiz completed", "Flashcards generated"];
+  const count = studyActivity.events.filter(e => goalTypes.includes(e.type) && new Date(e.time).toDateString() === today).length;
+  const progress = Math.min(3, count);
+  $("goalFraction").textContent = progress + "/3";
+  $("goalRing").setAttribute("aria-valuenow", String(progress));
+  $("ringProgress").style.strokeDashoffset = String(100 - progress / 3 * 100);
+  $("goalTitle").textContent = progress === 3 ? "Daily goal complete" : "Build your study streak";
+  $("goalMessage").textContent = progress === 3 ? "Great work. You completed today's study goal." : "Generate a summary, finish a quiz or create flashcards.";
+}
 renderDashboard();
+setInterval(renderGoal, 60000);

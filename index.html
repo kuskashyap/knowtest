@@ -48,10 +48,17 @@
         <div><span class="step">STUDENT DASHBOARD</span><h2 id="dashboardTitle">Your study overview</h2></div>
         <a class="text-button" href="#studio">Open studio ↓</a>
       </div>
+      <div class="goal-card">
+        <div class="goal-ring" id="goalRing" role="progressbar" aria-label="Daily study goal" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle class="ring-track" cx="36" cy="36" r="29"/><circle class="ring-progress" id="ringProgress" cx="36" cy="36" r="29" pathLength="100"/></svg>
+          <strong id="goalFraction">0/3</strong>
+        </div>
+        <div><span class="step">DAILY GOAL</span><h3 id="goalTitle">Build your study streak</h3><p id="goalMessage">Generate a summary, finish a quiz or create flashcards.</p></div>
+      </div>
       <div class="stats-grid">
-        <div class="stat"><span>Summaries generated</span><strong id="generatedCount">0</strong></div>
-        <div class="stat"><span>Saved summaries</span><strong id="savedCount">0</strong></div>
-        <div class="stat"><span>Active days · last 30 days</span><strong id="activeDays">0</strong></div>
+        <div class="stat"><i class="stat-icon" aria-hidden="true">✦</i><span>Summaries generated</span><strong id="generatedCount">0</strong></div>
+        <div class="stat"><i class="stat-icon" aria-hidden="true">▤</i><span>Saved summaries</span><strong id="savedCount">0</strong></div>
+        <div class="stat"><i class="stat-icon" aria-hidden="true">◷</i><span>Active days · last 30 days</span><strong id="activeDays">0</strong></div>
       </div>
       <h3>Recent activity</h3>
       <p class="history-note" id="activityEmpty">Your study activity will appear here.</p>
