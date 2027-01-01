@@ -1,4 +1,4 @@
-# Knowtest — AI Study Platform
+# NotePilot — AI Study Workspace
 
 A responsive study studio with an Express backend, Groq-generated summaries, quizzes and flashcards, PDF text import, a SQLite library and study analytics.
 

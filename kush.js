@@ -94,7 +94,7 @@ $("downloadButton").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([summary.textContent], { type: "text/plain;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "knowtest-summary.txt";
+  link.download = "notepilot-summary.txt";
   link.click();
   URL.revokeObjectURL(url);
   $("actionStatus").textContent = "Download started.";

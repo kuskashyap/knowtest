@@ -21,7 +21,7 @@ const formats = {
 };
 
 app.get("/api/status", (req, res) => {
-    res.json({ message: "KnowTest backend is running!" });
+    res.json({ message: "NotePilot backend is running!" });
 });
 
 app.post("/api/summarize", async (req, res) => {
@@ -67,14 +67,14 @@ app.post("/api/summarize", async (req, res) => {
 });
 
 // Serve the studio alongside the API for local use and a single-service deployment.
-for (const file of ["index.html", "kush.css", "kush.js", "study-ui.js"]) {
+for (const file of ["index.html", "kush.css", "kush.js", "study-ui.js", "favicon.svg"]) {
     const route = file === "index.html" ? "/" : "/" + file;
     app.get(route, (req, res) => res.sendFile(path.join(__dirname, "..", file)));
 }
 
 if (require.main === module) {
     app.listen(PORT, "0.0.0.0", () => {
-        console.log(`KnowTest running on port ${PORT}`);
+        console.log(`NotePilot running on port ${PORT}`);
     });
 }
 
