@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4fa">
+  <meta name="theme-color" content="#f7f7fb">
   <title>Knowtest — AI Text Studio</title>
   <link rel="stylesheet" href="kush.css">
 </head>
@@ -18,6 +18,31 @@
     </nav>
   </header>
   <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="spark">✦</span> AI STUDY WORKSPACE</span>
+        <h1 id="heroTitle">Study smarter.<br><span>Learn clearer.</span></h1>
+        <p>Turn your notes and PDFs into summaries, practice quizzes and flashcards in one focused workspace.</p>
+        <div class="hero-actions">
+          <a class="hero-primary" href="#studio">Open studio <span aria-hidden="true">↗</span></a>
+          <a class="hero-secondary" href="#studyTools">Explore study tools</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-halo"></div>
+        <div class="art-scene">
+          <div class="art-sheet sheet-bottom"></div>
+          <div class="art-sheet sheet-middle"></div>
+          <div class="art-sheet sheet-top">
+            <div class="art-paper-head"><span class="art-paper-icon">✦</span><span>Study notes</span></div>
+            <div class="art-lines"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="float-chip chip-quiz"><span>✓</span> Quiz ready</div>
+        <div class="float-chip chip-card"><span>✦</span> Flashcards</div>
+        <div class="art-star star-one">✦</div><div class="art-star star-two">✧</div>
+      </div>
+    </section>
     <section class="panel dashboard-panel" id="dashboard" aria-labelledby="dashboardTitle">
       <div class="panel-heading">
         <div><span class="step">STUDENT DASHBOARD</span><h2 id="dashboardTitle">Your study overview</h2></div>
@@ -38,11 +63,10 @@
       <h3>Library activity · last 7 days</h3>
       <div id="activityChart" class="week-chart"></div>
     </section>
-    <section class="intro" id="studio">
-      <span class="eyebrow"><span class="spark">✦</span> AI TEXT STUDIO</span>
-      <h1>Make long text <span>easy to read.</span></h1>
-      <p>Turn articles, notes and documents into clear summaries in a few clicks.</p>
-    </section>
+    <div class="section-heading" id="studio">
+      <div><span class="step">AI TEXT STUDIO</span><h2>Summarize your notes</h2></div>
+      <p>Paste text or import a PDF to get started.</p>
+    </div>
     <div class="workspace">
       <section class="panel input-panel" aria-labelledby="inputTitle">
         <div class="panel-heading">
